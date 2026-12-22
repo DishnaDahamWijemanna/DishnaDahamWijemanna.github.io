@@ -57,3 +57,18 @@ function show(key) {
 
 document.querySelectorAll("[data-show]").forEach(b =>
   b.addEventListener("click", () => show(b.dataset.show)));
+
+// Mark the menu link for the section being read
+const menu = [...document.querySelectorAll('.nav a[href^="#"]')]
+  .map(link => [link, document.querySelector(link.getAttribute("href"))]);
+function markCurrent() {
+  const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+  const reached = menu.filter(([, section]) => section.getBoundingClientRect().top < innerHeight * 0.4);
+  const current = atEnd ? menu.at(-1) : reached.at(-1);
+  menu.forEach(entry => entry === current
+    ? entry[0].setAttribute("aria-current", "true")
+    : entry[0].removeAttribute("aria-current"));
+}
+addEventListener("scroll", markCurrent, { passive: true });
+addEventListener("resize", markCurrent);
+markCurrent();
