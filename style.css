@@ -1,0 +1,79 @@
+:root{
+  --board:#1d4b3b; --board-deep:#143a2d; --tile:#f8faf7;
+  --sky:#dce9ee; --ink:#10281f; --ball:#a3222c; --flag:#f4c531;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sky);color:var(--ink);font:400 1.0625rem/1.6 Saira,"Segoe UI",sans-serif}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+h2,h3{line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(2.25rem,5vw,3.5rem);font-weight:700;font-stretch:75%}
+h3{font-size:1.75rem;font-weight:650;font-stretch:80%}
+p{margin:.8rem 0 0;max-width:62ch}
+a{color:var(--ball);text-underline-offset:.2em}
+a:focus-visible,button:focus-visible{outline:3px solid var(--flag);outline-offset:3px;box-shadow:0 0 0 3px var(--ink)}
+img{display:block;width:100%;height:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip{position:absolute;left:-999px;background:var(--tile);padding:.75rem 1rem;z-index:2}
+.skip:focus{left:1rem;top:1rem}
+
+/* Scoreboard */
+.ground{background:var(--board);color:var(--tile);padding-bottom:clamp(2.5rem,6vw,4.5rem)}
+.nav{display:flex;gap:1.75rem;padding-block:1.25rem}
+.nav a{color:inherit;text-decoration:none;padding:.4rem 0}
+.nav a:hover{text-decoration:underline}
+.board{display:grid;grid-template-columns:repeat(9,1fr);gap:clamp(3px,.6vw,8px);background:var(--board-deep);padding:clamp(6px,1.2vw,16px);margin-top:.5rem}
+.tile{aspect-ratio:1/1.18;display:grid;place-items:center;background:var(--board);color:var(--ink);font-size:clamp(1.6rem,8.2vw,6.4rem);font-weight:750;font-stretch:70%;line-height:1}
+.tile.on{background:linear-gradient(var(--tile) 49.4%,#c3cec7 49.4% 50.6%,var(--tile) 50.6%)}
+.tile.turn{animation:turn .36s ease-in-out}
+@keyframes turn{50%{transform:scaleY(.04)}}
+.fallback{grid-column:1/-1;font-size:2.5rem;color:var(--tile)}
+.controls{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem}
+button{font:600 1.0625rem/1 Saira,"Segoe UI",sans-serif;color:var(--tile);background:none;border:2px solid var(--tile);padding:.8rem 1.15rem;cursor:pointer}
+button:hover{background:var(--board-deep)}
+button[aria-pressed=true]{background:var(--flag);border-color:var(--flag);color:var(--ink)}
+.caption{font-size:1.25rem;line-height:1.5;min-height:3em}
+.caption a{color:inherit}
+
+/* Projects */
+.work{padding-block:clamp(3.5rem,8vw,6.5rem)}
+.feature{display:grid;grid-template-columns:1.6fr 1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center;margin-top:3rem}
+.feature.flip{grid-template-columns:1fr 1.6fr}
+.feature.flip img{order:1}
+.feature h3{font-size:2.25rem}
+.stack{font-weight:600}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:3rem clamp(2rem,6vw,5rem);margin-top:clamp(3.5rem,7vw,5.5rem)}
+article{scroll-margin-top:2rem}
+article:target h3{background:var(--flag);box-shadow:0 0 0 .3rem var(--flag);width:fit-content}
+
+/* About and contact */
+.about{background:var(--tile);padding-block:clamp(3.5rem,8vw,6.5rem)}
+.about-grid{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:clamp(2.5rem,7vw,6rem)}
+.lead{font-size:1.5rem;line-height:1.4;max-width:34ch}
+figure{margin:0}
+figcaption{margin-top:.6rem}
+.sport{background:var(--board);color:var(--tile);padding-block:clamp(3.5rem,8vw,6.5rem)}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2.5vw,2rem);margin-top:2.5rem}
+dl{margin:1rem 0 0}
+dl div+div{margin-top:1.25rem}
+dt{font-weight:650}
+dd{margin:0}
+.contact{padding-block:clamp(3.5rem,8vw,6rem)}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.5rem}
+.contact .links{margin-top:1.75rem}
+.button{background:var(--ball);color:#fff;font-weight:600;text-decoration:none;padding:.85rem 1.4rem}
+.button:hover{background:#821a23}
+
+@media (max-width:760px){
+  .feature,.feature.flip,.more,.about-grid{grid-template-columns:1fr}
+  .feature.flip img{order:0}
+  .photos{grid-template-columns:1fr}
+  .nav{gap:1.4rem}
+  .controls{gap:.4rem}
+  button{font-size:1rem;padding:.8rem .75rem}
+  .caption{min-height:6em;font-size:1.125rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .tile.turn{animation:none}
+}

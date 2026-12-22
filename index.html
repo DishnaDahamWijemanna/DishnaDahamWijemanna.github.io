@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dishna Daham Wijemanna, software developer</title>
+<meta name="description" content="Portfolio of Dishna Daham Wijemanna, a computer science and software engineering student in Sri Lanka.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@50..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to projects</a>
+
+<header class="ground">
+  <nav class="wrap nav" aria-label="Main">
+    <a href="#work">Projects</a>
+    <a href="#about">About</a>
+    <a href="#sport">Sport</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="wrap">
+    <h1 class="sr">Dishna Daham Wijemanna</h1>
+    <!-- Letters are filled in by script.js; the fallback shows if JavaScript is off -->
+    <div class="board" id="board" aria-hidden="true"><noscript><p class="fallback">Dishna Daham Wijemanna</p></noscript></div>
+
+    <div class="controls" role="group" aria-label="Change the scoreboard">
+      <button type="button" data-show="name" aria-pressed="true">Name</button>
+      <button type="button" data-show="web" aria-pressed="false">Web</button>
+      <button type="button" data-show="java" aria-pressed="false">Java</button>
+      <button type="button" data-show="python" aria-pressed="false">Python</button>
+    </div>
+    <p class="caption" id="caption" aria-live="polite">I'm a computer science student in Sri Lanka who builds websites and Java apps. Pick a language to see what I've made with it.</p>
+  </div>
+</header>
+
+<main>
+  <section class="wrap work" id="work">
+    <h2>Projects</h2>
+
+    <article class="feature" id="dailymart">
+      <img src="images/dailymart.png" width="1280" height="800" alt="The DailyMart checkout screen, with a product grid and a cart">
+      <div>
+        <h3>DailyMart POS</h3>
+        <p>A point-of-sale system for a grocery shop that runs in the browser. It handles the cart and checkout, and manages products, customers and orders.</p>
+        <p>The cart won't let you sell more than is in stock, and the shop's data is still there after a refresh.</p>
+        <p class="stack">HTML, CSS and JavaScript, 2026</p>
+        <p class="links"><a href="https://dishnadahamwijemanna.github.io/IT-Course-Works-iCET-/">Try DailyMart</a> <a href="https://github.com/DishnaDahamWijemanna/IT-Course-Works-iCET-">View the DailyMart code</a></p>
+      </div>
+    </article>
+
+    <article class="feature flip" id="climact">
+      <img src="images/climact.png" width="1280" height="800" alt="The ClimAct feedback and programme directory page">
+      <div>
+        <h3>ClimAct</h3>
+        <p>A climate awareness website built by a student team at IIT. I was the community and engagement developer, responsible for the feedback and programme directory, the team page and an article on sustainable living.</p>
+        <p>The feedback form counts characters as you type and shows a message beside any field that needs fixing.</p>
+        <p class="stack">HTML, CSS and JavaScript, 2026</p>
+      </div>
+    </article>
+
+    <article class="feature" id="tours">
+      <img src="images/wijemanna-tours.png" width="1280" height="800" alt="The Wijemanna Tours home page" loading="lazy">
+      <div>
+        <h3>Wijemanna Tours</h3>
+        <p>A one-page site experiment for a Sri Lankan tour company, covering its services, destinations and vehicles.</p>
+        <p class="stack">HTML, CSS and JavaScript, 2026</p>
+        <p class="links"><a href="https://dishnadahamwijemanna.github.io/WijemannaTours.github.io/">Visit Wijemanna Tours</a> <a href="https://github.com/DishnaDahamWijemanna/WijemannaTours.github.io">View the Wijemanna Tours code</a></p>
+      </div>
+    </article>
+
+    <div class="more">
+      <article id="burger">
+        <h3>iHungry Burger Shop</h3>
+        <p>A desktop app for running a burger counter. Staff can place, update and search orders, view them by status, and look up the shop's best customers.</p>
+        <p class="stack">Java and Swing</p>
+      </article>
+      <article id="chat">
+        <h3>iCD Chat App</h3>
+        <p>A group chat with a separate window for each person. One controller passes every message on, and each window decides how to show it.</p>
+        <p class="stack">Java and Swing</p>
+      </article>
+      <article id="contacts">
+        <h3>iFriend Contact Organizer</h3>
+        <p>A console app for saving, searching and updating contacts. It validates phone numbers and birthdays, and sorts by name, salary or birthday.</p>
+        <p class="stack">Java</p>
+      </article>
+      <article id="api">
+        <h3>Products API</h3>
+        <p>A REST API I'm building to learn Spring Boot. It can list, find, search, add and delete products, both digital and physical.</p>
+        <p class="stack">Java and Spring Boot, 2026</p>
+        <p><a href="https://github.com/DishnaDahamWijemanna/products-api">View the Products API code</a></p>
+      </article>
+      <article id="airline">
+        <h3>Airline departures</h3>
+        <p>Reads a year's flight data for a chosen airport from a CSV file, reports on the departures and draws an hourly histogram for an airline.</p>
+        <p class="stack">Python, 2025</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <div>
+        <h2>About</h2>
+        <p class="lead">Frontend work is what I enjoy most: interfaces that are clean, useful and accessible to everyone.</p>
+        <p>My full name is Wijemanna Liyanage Dishna Daham Wijemanna. I'm in the second year of a BSc in Computer Science at the Informatics Institute of Technology (IIT), affiliated with the University of Westminster, and I study software engineering at iCET alongside it.</p>
+        <p>I write JavaScript, Java and Python, and I'm learning React and Spring Boot. For my second-year modules I plan to take machine learning and XR/VR.</p>
+        <p>I use Linux and care about open source.</p>
+      </div>
+      <img src="images/portrait.jpg" width="880" height="1100" alt="Dishna in a black suit and red tie, standing by a stone wall" loading="lazy">
+      <div>
+        <h3>Education</h3>
+        <dl>
+          <div><dt>2025 to 2029</dt><dd>BSc Computer Science, IIT and University of Westminster</dd></div>
+          <div><dt>Current</dt><dd>Software Engineering, iCET</dd></div>
+          <div><dt>August 2026</dt><dd>DevOps Workshop certificate, iCET</dd></div>
+          <div><dt>2025</dt><dd>Certificate in Computer Science, NIBM</dd></div>
+          <div><dt>2021 to 2024</dt><dd>Advanced Level, Physical Sciences, Thurstan College</dd></div>
+        </dl>
+      </div>
+      <figure>
+        <img src="images/hacksphere.jpg" width="720" height="900" alt="Three friends in front of the HackSphere event backdrop" loading="lazy">
+        <figcaption>With friends at HackSphere</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sport" id="sport">
+    <div class="wrap">
+      <h2>Sport</h2>
+      <p class="lead">I'm the Sports Director of the Rotaract Club of Colombo Metropolitan for 2026/27.</p>
+      <p>I play cricket and football for the IIT teams, and I also swim and play chess. I'm a member of the Sanath Jayasuriya Cricket Foundation.</p>
+      <div class="photos">
+        <figure>
+          <img src="images/rotaract.jpg" width="750" height="1000" alt="Rotaract Colombo Metropolitan poster for Sports and Recreation, naming Rtr. Daham" loading="lazy">
+          <figcaption>My Rotaract poster</figcaption>
+        </figure>
+        <figure>
+          <img src="images/cricket-nets.jpg" width="750" height="1000" alt="Five cricketers smiling in an indoor practice net" loading="lazy">
+          <figcaption>In the cricket nets</figcaption>
+        </figure>
+        <figure>
+          <img src="images/jersey.jpg" width="750" height="1000" alt="Black and red jersey with the name Daham and the number 2" loading="lazy">
+          <figcaption>My number 2 jersey</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap contact" id="contact">
+  <h2>Contact</h2>
+  <p class="lead">Want to work together? LinkedIn is the best place to reach me.</p>
+  <p class="links">
+    <a class="button" href="https://www.linkedin.com/in/dishna-daham-wijemanna-0a97aa368">Message me on LinkedIn</a>
+    <a href="https://github.com/DishnaDahamWijemanna">See my GitHub</a>
+  </p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

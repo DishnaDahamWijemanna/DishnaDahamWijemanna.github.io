@@ -1,0 +1,59 @@
+// Each view has three board rows (up to 9 letters each) and the projects to link.
+// When you add a project to index.html, add it here too.
+const views = {
+  name: { rows: ["DISHNA", "DAHAM", "WIJEMANNA"] },
+  web: { rows: ["WEB", "3", "PROJECTS"], links: [["DailyMart POS", "dailymart"], ["ClimAct", "climact"], ["Wijemanna Tours", "tours"]] },
+  java: { rows: ["JAVA", "4", "PROJECTS"], links: [["iHungry Burger Shop", "burger"], ["iCD Chat App", "chat"], ["iFriend Contact Organizer", "contacts"], ["Products API", "api"]] },
+  python: { rows: ["PYTHON", "1", "PROJECT"], links: [["Airline departures", "airline"]] }
+};
+const COLUMNS = 9;
+const board = document.getElementById("board");
+const caption = document.getElementById("caption");
+const intro = caption.textContent;
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+let timers = [];
+
+const lettersFor = view => view.rows.flatMap(row => [...row.padEnd(COLUMNS)]);
+
+function setTile(tile, letter) {
+  tile.textContent = letter.trim();
+  tile.classList.toggle("on", letter !== " ");
+}
+
+const tiles = lettersFor(views.name).map(letter => {
+  const tile = document.createElement("span");
+  tile.className = "tile";
+  setTile(tile, letter);
+  board.append(tile);
+  return tile;
+});
+
+function show(key) {
+  timers.forEach(clearTimeout);
+  timers = [];
+  lettersFor(views[key]).forEach((letter, i) => {
+    const tile = tiles[i];
+    tile.classList.remove("turn");
+    if (tile.textContent === letter.trim()) return;
+    if (still.matches) return setTile(tile, letter);
+    timers.push(setTimeout(() => {
+      tile.classList.add("turn");
+      timers.push(setTimeout(() => setTile(tile, letter), 180)); // swap while edge-on
+    }, (i % COLUMNS) * 35));
+  });
+
+  const links = views[key].links;
+  caption.textContent = links ? "" : intro;
+  (links || []).forEach(([label, id], i) => {
+    if (i) caption.append(", ");
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = label;
+    caption.append(a);
+  });
+  document.querySelectorAll("[data-show]").forEach(b =>
+    b.setAttribute("aria-pressed", String(b.dataset.show === key)));
+}
+
+document.querySelectorAll("[data-show]").forEach(b =>
+  b.addEventListener("click", () => show(b.dataset.show)));
