@@ -9,7 +9,6 @@ const views = {
 const COLUMNS = 9;
 const board = document.getElementById("board");
 const caption = document.getElementById("caption");
-const intro = caption.textContent;
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 let timers = [];
 
@@ -43,7 +42,7 @@ function show(key) {
   });
 
   const links = views[key].links;
-  caption.textContent = links ? "" : intro;
+  caption.textContent = "";
   (links || []).forEach(([label, id], i) => {
     if (i) caption.append(", ");
     const a = document.createElement("a");
@@ -56,7 +55,9 @@ function show(key) {
 }
 
 document.querySelectorAll("[data-show]").forEach(b =>
-  b.addEventListener("click", () => show(b.dataset.show)));
+  // Pressing the selected language again brings the name back
+  b.addEventListener("click", () =>
+    show(b.getAttribute("aria-pressed") === "true" ? "name" : b.dataset.show)));
 
 // Mark the menu link for the section being read
 const menu = [...document.querySelectorAll('.nav a[href^="#"]')]

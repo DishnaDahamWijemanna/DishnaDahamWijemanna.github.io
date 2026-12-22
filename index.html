@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@50..125,100..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <a class="skip" href="#work">Skip to projects</a>
@@ -30,13 +30,19 @@
     <!-- Letters are filled in by script.js; the fallback shows if JavaScript is off -->
     <div class="board" id="board" aria-hidden="true"><noscript><p class="fallback">Dishna Daham Wijemanna</p></noscript></div>
 
-    <div class="controls" role="group" aria-label="Change the scoreboard">
-      <button type="button" data-show="name" aria-pressed="true">Name</button>
+    <p class="intro">I'm a computer science student in Sri Lanka who builds websites and Java apps.</p>
+    <p class="actions">
+      <a class="button" href="#work">See my projects</a>
+      <a class="button second" href="#contact">Contact me</a>
+    </p>
+
+    <div class="controls" role="group" aria-label="Show projects by language">
+      <span>Projects by language</span>
       <button type="button" data-show="web" aria-pressed="false">Web</button>
       <button type="button" data-show="java" aria-pressed="false">Java</button>
       <button type="button" data-show="python" aria-pressed="false">Python</button>
     </div>
-    <p class="caption" id="caption" aria-live="polite">I'm a computer science student in Sri Lanka who builds websites and Java apps. Pick a language to see what I've made with it.</p>
+    <p class="caption" id="caption" aria-live="polite"></p>
     </div>
     <img class="profile" src="images/profile.jpg" width="660" height="1020" alt="Dishna in a black suit and red tie">
   </div>
@@ -97,7 +103,7 @@
         <h3>Products API</h3>
         <p>A REST API I'm building to learn Spring Boot. It can list, find, search, add and delete products, both digital and physical.</p>
         <p class="stack">Java and Spring Boot, 2026</p>
-        <p><a href="https://github.com/DishnaDahamWijemanna/products-api">View the Products API code</a></p>
+        <p class="links"><a href="https://github.com/DishnaDahamWijemanna/products-api">View the Products API code</a></p>
       </article>
       <article id="airline">
         <h3>Airline departures</h3>
@@ -157,6 +163,6 @@
     <a href="https://github.com/DishnaDahamWijemanna">See my GitHub</a>
   </p>
 </footer>
-<script src="script.js?v=5"></script>
+<script src="script.js?v=6"></script>
 </body>
 </html>
