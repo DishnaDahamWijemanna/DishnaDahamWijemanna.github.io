@@ -36,9 +36,9 @@ img{display:block;width:100%;height:auto}
 .nav a{color:inherit;text-decoration:none;font-weight:550;padding:.5rem 1.15rem;border-radius:99px;transition:background .2s}
 .nav a:hover{background:rgba(255,255,255,.14)}
 .nav a[aria-current]{background:var(--tile);color:var(--ink)}
-.hero{display:grid;grid-template-columns:1fr minmax(240px,28%);gap:clamp(1.25rem,2.5vw,2rem)}
+.hero{display:grid;grid-template-columns:1fr minmax(240px,37%);gap:clamp(1.25rem,2.5vw,2rem)}
 .hero-main{container-type:inline-size}
-.profile{border-radius:var(--round);box-shadow:var(--lift);height:0;min-height:100%;object-fit:cover;object-position:50% 20%}
+.profile{border-radius:var(--round);box-shadow:var(--lift);width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
 .board{display:grid;grid-template-columns:repeat(9,1fr);gap:clamp(3px,.6vw,8px);background:rgba(6,20,52,.5);border:1px solid var(--glass-line);border-radius:var(--round);padding:clamp(8px,1.3vw,18px)}
 .tile{aspect-ratio:1/1.18;display:grid;place-items:center;border-radius:clamp(4px,.7vw,9px);background:rgba(255,255,255,.07);color:var(--ink);font-size:9.1cqw;font-weight:750;font-stretch:70%;line-height:1}
 .tile.on{background:linear-gradient(var(--tile) 49.4%,#c5d1e6 49.4% 50.6%,var(--tile) 50.6%)}
@@ -114,7 +114,7 @@ dd{margin:0}
 
 @media (max-width:760px){
   .hero{grid-template-columns:1fr}
-  .profile{order:-1;height:auto;min-height:0;aspect-ratio:1/1;object-position:50% 12%}
+  .profile{order:-1}
   .ground{padding-top:5.25rem}
   .feature,.feature.flip,.more,.about-grid{grid-template-columns:1fr}
   .more article,.more article:nth-child(-n+2){grid-column:auto;padding:1.4rem}
